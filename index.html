@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cidade Dorme</title>
+<style>
+:root{--bg:#070b1f;--card:#111a3d;--line:#2b3b86;--txt:#f3f6ff;--mut:#9fb0e8;--blue:#2f7bff;--blue2:#18c0ff;--red:#ff3b4f;--red2:#ff7a45;--gold:#ffc83d;--ok:#2ee6a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--txt);font:16px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif;min-height:100vh;background:radial-gradient(circle at 15% -5%,#2f7bff55,transparent 45%),radial-gradient(circle at 100% 8%,#ff3b4f40,transparent 40%),linear-gradient(180deg,#070b1f,#0b1130 60%,#120a2a);background-attachment:fixed}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo span{font-size:34px;filter:drop-shadow(0 0 10px #ffc83d)}
+h1{font:900 26px/1 "Arial Black",Impact,sans-serif;margin:0;letter-spacing:1px;background:linear-gradient(90deg,var(--blue2),#fff 45%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:17px;margin:20px 0 8px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.sub,.empty,.rl,small{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,button,.btn{font:inherit;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--txt);padding:11px 14px;text-decoration:none;display:inline-block}
+input{flex:1;min-width:120px}
+button{cursor:pointer;font-weight:700;transition:transform .1s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent;box-shadow:0 6px 18px #2f7bff66}
+.dng{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent;box-shadow:0 6px 18px #ff3b4f55}
+.sel{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#1a1200;border-color:transparent}
+.big{width:100%;margin-bottom:10px;padding:15px;font-size:17px}
+.sm{padding:7px 12px;font-size:14px}
+.pl,.card{background:linear-gradient(180deg,#16225a,#101a45);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.pl{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.pl.me{border-color:var(--gold)}
+.dead{opacity:.5}.dead .nm{text-decoration:line-through}
+.nm{font-weight:800}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px}
+.badge{padding:5px 14px;border-radius:99px;font-weight:800}
+.noite{background:linear-gradient(135deg,#2b2f9e,#6a3df0);color:#fff}.dia{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#2a1a00}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.tabs button{border-radius:99px;color:var(--mut);padding:7px 14px;font-size:14px}
+.tabs button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold)}
+tr.k td:last-child{color:#ff8f9b;font-weight:700}tr.s td:last-child{color:var(--mut);font-style:italic}
+.win{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#1a1200;border-radius:16px;padding:14px;font-weight:900;text-align:center;margin:12px 0;box-shadow:0 8px 24px #ffc83d55}
+.err{color:#ff8f9b}
+.prof{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1b2f8f,#4a1670);border:2px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
+.pi{flex:1;min-width:0}
+.xp{height:9px;background:#0a1030;border-radius:9px;margin:5px 0;overflow:hidden}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--ok))}
+.coin{font-weight:900;color:var(--gold);white-space:nowrap}
+.av{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-size:22px;border:2px solid #fff3;flex:none;vertical-align:middle}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{padding:18px 10px;font-size:16px;border-radius:18px;background:linear-gradient(180deg,#16225a,#101a45)}
+.tile b{display:block}.tile small{display:block;font-weight:400}
+.tile.blue{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent;box-shadow:0 8px 22px #2f7bff66}
+.tile.red{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent;box-shadow:0 8px 22px #ff3b4f55}
+.chip{padding:4px 10px;border-radius:99px;border:2px solid var(--line);font-size:13px;color:var(--mut)}
+.chip.on{border-color:var(--ok);color:var(--ok)}
+.it.raro{border-color:var(--blue2)}.it.epico{border-color:#a56bff}.it.lendaria{border-color:var(--gold);box-shadow:0 0 16px #ffc83d55}
+</style>
+</head>
+<body>
+<main><div class="logo"><span>🌙</span><h1>CIDADE DORME</h1></div><div id="app"></div></main>
+<script>
+/* =======================================================================
+   CIDADE DORME — arquivo único (HTML + CSS + JS), sem dependências.
+   LEIA ANTES DE EDITAR (vale para humanos e IAs). Veja também LEIA-ME-IA.md.
+
+   SEÇÕES DESTE ARQUIVO, NA ORDEM:
+   1. Utilitários e constantes (R = funções, INFO = descrições)
+   2. Regras puras: win(), tally()  -> não tocam em tela nem rede
+   3. render(): telas 'home', 'pset', 'pgame', 'oentry', 'oroom'
+   4. Modo PRESENCIAL (estado local em P)
+   5. CAMADA DE REDE "Net" -> ÚNICO lugar que fala com o backend
+   6. Modo ONLINE: conectar(), ron(), go(), resn(), endv()
+   7. Eventos: um único document.body.onclick usando data-k / data-t
+
+   ESTADO ONLINE: G (jogo), PL (jogadores por id), AC (ações da noite), VT (votos).
+   PARA VIRAR APP: troque só o objeto Net (ex.: Firebase). Mantenha as assinaturas.
+   ======================================================================= */
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=['Cidadão','Assassino','Detetive','Médico','Juiz','Coringa'];
+const INFO={Cidadão:'Descubra os assassinos na votação.',Assassino:'Escolha uma vítima a cada noite.',Detetive:'Investigue uma pessoa por noite.',Médico:'Salve uma pessoa por noite.',Juiz:'Seu voto pode valer 2, uma única vez no jogo.',Coringa:'Você vence se for eliminado por votação.'};
+let S='home',P,err='';
+/* ---------- REGRAS PURAS ---------- */
+const win=ps=>{
+  const v=ps.filter(p=>p.alive);
+  const a=v.filter(p=>p.role==='Assassino').length;
+  if(!a) return 'A cidade venceu! Todos os assassinos foram eliminados.';
+  if(a>=v.length-a) return 'Os assassinos venceram! Eles já são maioria.';
+  return null;
+};
+// Distribuição automática, mantendo os papéis e a prioridade de especiais existentes.
+function drawRoles(n){
+  const roles=Array(Math.max(1,Math.floor(n/4))).fill('Assassino');
+  for(const role of ['Detetive','Médico','Juiz','Coringa']) if(roles.length<n-1) roles.push(role);
+  while(roles.length<n) roles.push('Cidadão');
+  for(let i=roles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[roles[i],roles[j]]=[roles[j],roles[i]];}
+  return roles;
+}
+/* ---------- PERFIL, NÍVEL, LOJA, CONQUISTAS, RANKING ----------
+   Dados do jogador ficam no aparelho (localStorage). Ranking e salas usam Net.
+   Skins: troque a lista SKINS (e = emoji; pode virar imagem). */
+const SKINS=[
+ {id:'basico',n:'Clássico',e:'🙂',p:0,r:'comum',c:'#2f7bff,#18c0ff'},
+ {id:'lobo',n:'Lobo Noturno',e:'🐺',p:800,r:'comum',c:'#5b6b9a,#222d5a'},
+ {id:'ninja',n:'Ninja',e:'🥷',p:1500,r:'raro',c:'#ff3b4f,#7a0f2a'},
+ {id:'inspetor',n:'Inspetor',e:'🕵️',p:2500,r:'raro',c:'#18c0ff,#2f4bff'},
+ {id:'doutor',n:'Doutor',e:'🧑‍⚕️',p:2500,r:'raro',c:'#2ee6a0,#0d8f6a'},
+ {id:'vampiro',n:'Vampiro',e:'🧛',p:6000,r:'epico',c:'#ff3b4f,#6a00ff'},
+ {id:'sombra',n:'Sombra Lendária',e:'👑',p:0,r:'lendaria',c:'#ffc83d,#ff3b4f',lock:'100 vitórias como Assassino'},
+ {id:'guardiao',n:'Guardião Dourado',e:'🛡️',p:0,r:'lendaria',c:'#ffc83d,#2f7bff',lock:'100 vitórias como Cidadão'},
+ {id:'aguia',n:'Olho de Águia',e:'🦅',p:0,r:'lendaria',c:'#ffc83d,#18c0ff',lock:'100 vitórias como Detetive'},
+ {id:'anjo',n:'Anjo da Guarda',e:'😇',p:0,r:'lendaria',c:'#ffc83d,#2ee6a0',lock:'100 pessoas salvas'}
+];
+const RARL={comum:'Comum',raro:'Raro',epico:'Épico',lendaria:'Lendária'};
+const TR=[
+ {k:'Assassino',f:'a',n:'Assassino',u:'vitórias',m:[5,10,100],sk:'sombra'},
+ {k:'Cidadão',f:'c',n:'Cidadão',u:'vitórias',m:[5,10,100],sk:'guardiao'},
+ {k:'Detetive',f:'d',n:'Detetive',u:'vitórias',m:[5,10,100],sk:'aguia'},
+ {k:'Médico',f:'s',n:'Médico',u:'salvos',m:[10,25,100],sk:'anjo'}
+];
+const RW=[1000,5000,0];
+const COUNTRIES=['BR','PT','US','ES','AR','MX','FR','DE','JP','Outro'];
+const need=l=>100+50*l;
+function lvl(xp){let l=1,x=xp;while(x>=need(l)){x-=need(l);l++}return{l,cur:x,max:need(l)}}
+const Prof={d:null,
+  load(){let o={};try{o=JSON.parse(localStorage.getItem('cd_prof')||'{}')}catch(e){}
+    Prof.d=Object.assign({name:'',country:'BR',xp:0,coins:200,gm:0,own:['basico'],skin:'basico',ach:{},done:{},lv:1},o);
+    Prof.d.st=Object.assign({a:0,c:0,d:0,s:0},o.st||{})},
+  save(){try{localStorage.setItem('cd_prof',JSON.stringify(Prof.d))}catch(e){}}
+};
+function won(role,w){
+  if(w.startsWith('A cidade'))return ['Cidadão','Detetive','Médico','Juiz'].includes(role);
+  if(w.startsWith('Os assassinos'))return role==='Assassino';
+  if(w.startsWith('O Coringa'))return role==='Coringa';
+  return false;
+}
+// Aplica XP, moedas e conquistas de UMA partida (key evita pagar duas vezes). Devolve mensagens.
+function finish(role,win_,sv,key){
+  const d=Prof.d,out=[];if(d.done[key])return out;
+  d.done[key]=1;Object.keys(d.done).slice(0,-30).forEach(k=>delete d.done[k]);d.gm++;
+  const xp=(win_?100:40)+sv*20,co=(win_?60:20)+sv*10;
+  d.xp+=xp;d.coins+=co;out.push(`+${xp} XP · +${co} moedas`);
+  const tk=TR.find(t=>t.k===role);
+  if(win_&&tk&&tk.f!=='s')d.st[tk.f]++;
+  d.st.s+=sv;
+  TR.forEach(t=>t.m.forEach((m,i)=>{
+    const id=t.f+i;
+    if(d.ach[id]||d.st[t.f]<m)return;
+    d.ach[id]=1;
+    if(i<2){d.coins+=RW[i];out.push(`Conquista: ${t.n} ${m} ${t.u}! +${RW[i]} moedas`)}
+    else{if(!d.own.includes(t.sk))d.own.push(t.sk);out.push(`CONQUISTA RARA: ${t.n} ${m} ${t.u}! Skin lendária liberada`)}
+  }));
+  const L=lvl(d.xp).l;
+  while(d.lv<L){d.lv++;d.coins+=d.lv*100;out.push(`Nível ${d.lv}! +${d.lv*100} moedas`)}
+  Prof.save();return out;
+}
+const av=sid=>{const s=SKINS.find(x=>x.id===sid)||SKINS[0];return `<span class="av" style="background:linear-gradient(135deg,${s.c})">${s.e}</span>`};
+function head(){const d=Prof.d,L=lvl(d.xp);return `<div class="prof">${av(d.skin)}<div class="pi"><b>${esc(d.name||'Jogador')}</b><div class="xp"><i style="width:${Math.round(L.cur/L.max*100)}%"></i></div><small>Nível ${L.l} · ${L.cur}/${L.max} XP</small></div><div class="coin">🪙 ${d.coins}</div></div>`}
+function thome(){return `${head()}<div class="grid"><button class="tile blue" data-k="onl"><b>🌐 Jogar online</b><small>Crie ou entre em uma sala</small></button><button class="tile red" data-k="rap"><b>⚡ Partida rápida</b><small>Salas do seu nível</small></button><button class="tile" data-k="loja"><b>🛒 Loja</b><small>Skins</small></button><button class="tile" data-k="rank"><b>🏆 Ranking</b><small>Mundial e nacional</small></button><button class="tile" data-k="perf"><b>⭐ Perfil</b><small>Conquistas</small></button><button class="tile" data-k="pres"><b>🎭 Presencial</b><small>Um mestre controla</small></button></div>`}
+function tperfil(){const d=Prof.d;return `${head()}<h2>Perfil</h2><div class="row"><input id="pn" value="${esc(d.name)}" maxlength="20" placeholder="Seu nome"><select id="pc">${COUNTRIES.map(c=>`<option${c===d.country?' selected':''}>${c}</option>`).join('')}</select><button class="pri" data-k="psave">Salvar</button></div><p class="sub">Partidas jogadas: ${d.gm}</p><h2>Conquistas</h2>${TR.map(t=>`<div class="card"><b>${t.n}: ${d.st[t.f]} ${t.u}</b><div class="row" style="margin-top:6px">${t.m.map((m,i)=>`<span class="chip${d.ach[t.f+i]?' on':''}">${m}${i===2?' ⭐':''} · ${i<2?RW[i]+' 🪙':'skin lendária'}</span>`).join('')}</div></div>`).join('')}<p class="err">${err}</p><button data-k="home">Voltar</button>`}
+function tloja(){const d=Prof.d;return `${head()}<h2>Loja de skins</h2>${SKINS.map(s=>{
+  const o=d.own.includes(s.id);
+  const b=o?(d.skin===s.id?'<button class="sm" disabled>Equipada</button>':`<button class="pri sm" data-k="eq" data-t="${s.id}">Equipar</button>`):s.p?`<button class="${d.coins>=s.p?'dng ':''}sm" data-k="buy" data-t="${s.id}">🪙 ${s.p}</button>`:`<small>🔒 ${s.lock}</small>`;
+  return `<div class="pl it ${s.r}">${av(s.id)}<div style="flex:1"><div class="nm">${s.n}</div><small>${RARL[s.r]}</small></div>${b}</div>`}).join('')}<p class="err">${err}</p><button data-k="home">Voltar</button>`}
+const RK={f:'a',sc:'W',rows:null};
+async function loadRank(){
+  try{uid=uid||await Net.init();if(!uid){err='Ranking indisponível neste ambiente.';RK.rows=[]}else RK.rows=await Net.rank(RK.f)}
+  catch(e){err='Erro no ranking: '+(e.message||e.code);RK.rows=[]}
+}
+function trank(){
+  const cats=[['a','Assassino'],['c','Cidadão'],['d','Detetive'],['s','Médico (salvos)']];
+  let body;
+  if(RK.rows===null)body='<p class="empty">Carregando…</p>';
+  else{
+    const rows=RK.rows.filter(r=>r[RK.f]>0&&(RK.sc==='W'||r.country===Prof.d.country));
+    body=rows.length?rows.slice(0,50).map((r,i)=>`<div class="pl${r.id===uid?' me':''}"><span class="nm">${i<3?['🥇','🥈','🥉'][i]:(i+1)+'.'} ${av(r.skin)} ${esc(r.name||'?')}</span><span class="rl">${esc(r.country||'')} · Nv ${r.lvl||1} · <b>${r[RK.f]}</b></span></div>`).join(''):'<p class="empty">Ninguém no ranking ainda.</p>';
+  }
+  return `${head()}<h2>Ranking</h2><div class="tabs">${cats.map(([k,n])=>`<button class="${RK.f===k?'on':''}" data-k="rk" data-t="${k}">${n}</button>`).join('')}</div><div class="tabs">${[['W','🌍 Mundial'],['C','📍 '+Prof.d.country]].map(([k,n])=>`<button class="${RK.sc===k?'on':''}" data-k="rs" data-t="${k}">${n}</button>`).join('')}</div>${body}<p class="err">${err}</p><button data-k="home">Voltar</button>`;
+}
+let LB=null;
+async function loadLB(){
+  try{uid=uid||await Net.init();if(!uid){err='Partida rápida indisponível neste ambiente.';LB=[]}else LB=await Net.lobbies()}
+  catch(e){err='Erro: '+(e.message||e.code);LB=[]}
+}
+function trapida(){
+  const me=lvl(Prof.d.xp).l;let b;
+  if(LB===null)b='<p class="empty">Procurando salas…</p>';
+  else{
+    const l=LB.map(g=>({...g,df:Math.abs((g.lvl||1)-me)})).sort((a,b)=>a.df-b.df);
+    b=l.length?l.map(g=>`<div class="pl"><div><div class="nm">Sala ${esc(g.id)} · ${esc(g.hn||'?')}</div><small>Nível ${g.lvl||1} · ${g.df<=3?'nível parecido com o seu':'nível diferente do seu'}</small></div><button class="${g.df<=3?'pri ':''}sm" data-k="jc" data-t="${esc(g.id)}">Entrar</button></div>`).join(''):'<p class="empty">Nenhuma sala aberta agora. Crie a sua!</p>';
+  }
+  return `${head()}<h2>Partida rápida</h2><p class="sub">Salas abertas, das mais próximas do seu nível para as mais distantes.</p>${b}<p class="err">${err}</p><div class="row"><button class="pri" data-k="onl">Criar sala</button><button data-k="home">Voltar</button></div>`;
+}
+let FIN=null; // mensagens de recompensa da partida atual
+function checkEnd(){
+  const m=PL[uid];
+  if(!G||G.phase!=='fim'||!m||!m.role||FIN)return;
+  FIN=finish(m.role,won(m.role,G.winner||''),(G.saves||{})[uid]||0,code+':'+(G.t||0));
+  syncRank();
+}
+async function syncRank(){
+  try{const d=Prof.d;await Net.setRank(uid,{name:d.name,country:d.country,lvl:lvl(d.xp).l,skin:d.skin,a:d.st.a,c:d.st.c,d:d.st.d,s:d.st.s})}catch(e){}
+}
+const tbl=l=>l.length?`<table><tr><th>Rodada</th><th>Fase</th><th>O que aconteceu</th></tr>${l.map(e=>`<tr class="${e.k||''}"><td>${e.r}</td><td>${e.f}</td><td>${esc(e.txt)}</td></tr>`).join('')}</table>`:'<p class="empty">Nada aconteceu ainda.</p>';
+const tabs=(t,a)=>`<div class="tabs">${a.map(([k,n])=>`<button class="${t===k?'on':''}" data-k="tab" data-t="${k}">${n}</button>`).join('')}</div>`;
+
+function render(){
+  if(S==='home')app.innerHTML=thome();
+  if(S==='pset')app.innerHTML=`<h2>Jogadores</h2><p class="sub">Adicione os participantes. O jogo sorteia os papéis ao iniciar.</p><div class="row"><input id="nome" placeholder="Nome" maxlength="20"><button class="pri" data-k="add">Adicionar</button><span class="sub">Papéis sorteados automaticamente</span></div><div style="margin:12px 0">${P.ps.map((j,i)=>`<div class="pl"><div><span class="nm">${esc(j.nome)}</span> <span class="rl">${j.role}</span></div><button class="sm dng" data-k="rm" data-t="${i}">Remover</button></div>`).join('')||'<p class="empty">Nenhum jogador ainda.</p>'}</div><p class="err">${err}</p><button class="big pri" data-k="start">Iniciar jogo</button><button data-k="home">Voltar</button>`;
+  if(S==='pgame')pgame();
+  if(S==='oentry')app.innerHTML=`${head()}<h2>Jogo online</h2><p class="sub">Digite seu nome, crie uma sala ou entre com o código de 4 letras.</p><input id="nm" value="${esc(Prof.d.name)}" placeholder="Seu nome" maxlength="20" style="width:100%;margin-bottom:10px"><h2>Criar sala</h2><input id="vc" placeholder="Link da chamada de voz (opcional)" style="width:100%;margin-bottom:10px"><button class="big pri" data-k="create">Criar sala</button><h2>Entrar em uma sala</h2><div class="row"><input id="cd" placeholder="Código" maxlength="4"><button class="pri" data-k="join">Entrar</button></div><p class="err">${err}</p><button data-k="home">Voltar</button>`;
+  if(S==='oroom')ron();
+  if(S==='perfil')app.innerHTML=tperfil();
+  if(S==='loja')app.innerHTML=tloja();
+  if(S==='rank')app.innerHTML=trank();
+  if(S==='rapida')app.innerHTML=trapida();
+}
+
+/* ---------- Presencial ---------- */
+const note=(txt,k)=>P.log.push({r:P.r,f:P.f,txt,k});
+function pgame(){
+  const al=P.ps.filter(p=>p.alive),n=P.f==='Noite';
+  app.innerHTML=`<div class="bar"><span class="badge ${n?'noite':'dia'}">${P.f} · Rodada ${P.r}</span><div class="row"><button class="sm" data-k="hide">${P.hide?'Mostrar':'Ocultar'} funções</button>${P.fim?'':'<button class="pri sm" data-k="next">Avançar fase</button>'}</div></div>${P.fim?`<div class="win">${P.fim}</div>`:''}${tabs(P.tab,[['jog','Jogadores'],['his','Histórico']])}`+
+  (P.tab==='jog'?P.ps.map((j,i)=>`<div class="pl ${j.alive?'':'dead'}"><div><div class="nm">${esc(j.nome)}</div><div class="rl">${P.hide?'função oculta':esc(j.role)} · ${j.alive?'vivo':'morto'}</div></div>${j.alive&&!P.fim?`<div class="row">${n?`<button class="sm dng" data-k="mat" data-t="${i}">Morreu</button><button class="sm" data-k="sal" data-t="${i}">Salvo</button><button class="sm" data-k="inv" data-t="${i}">Investigado</button>`:`<button class="sm dng" data-k="vot" data-t="${i}">Eliminar</button>${j.role==='Juiz'&&!j.used?`<button class="sm" data-k="dbl" data-t="${i}">Voto x2</button>`:''}`}</div>`:''}</div>`).join(''):tbl(P.log))+`<button class="sm dng" data-k="home" style="margin-top:20px">Novo jogo</button>`;
+}
+function pact(k,i){
+  const j=P.ps[i];
+  if(!j || !j.alive || P.fim) return;
+  if(k==='mat'||k==='vot'){
+    j.alive=false;
+    note(`${j.nome} (${j.role}) ${k==='mat'?'foi morto durante a noite':'foi eliminado na votação'}.`,'k');
+    if(k==='vot'&&j.role==='Coringa') P.fim='O Coringa venceu! Ele foi eliminado por votação.';
+  }
+  if(k==='sal') note(`${j.nome} foi salvo pelo médico.`,'s');
+  if(k==='inv') note(`O detetive investigou ${j.nome}: ${j.role==='Assassino'?'é assassino':'não é assassino'}.`);
+  if(k==='dbl'){
+    if(j.role!=='Juiz'||j.used) return;
+    j.used=true;
+    note(`${j.nome} usou o voto duplo de juiz.`);
+  }
+  if(!P.fim) P.fim=win(P.ps);
+  if(P.fim&&!P.logged){P.logged=1;note(P.fim)}
+  render();
+}
+
+/* ---------- CAMADA DE REDE (adaptador) ----------
+   Hoje usa o banco do artefato do claude.ai (window.claude 'db').
+   IMPORTANTE: este adaptador compartilha documentos de jogadores; ocultar papéis na tela não é isolamento de segurança.
+   Para confidencialidade real, o backend deve aplicar ACL por jogador e resolver ações no servidor.
+   Reescreva SÓ este objeto para outro backend, mantendo os métodos:
+   init() -> id do usuário | create | exists | setPlayer | updatePlayer
+   updateGame | setAct | setVote | listen({game,players,acts,votes}) */
+/* ---------- CONFIGURAÇÃO ONLINE (Firebase) ----------
+   Cole aqui o objeto firebaseConfig do seu projeto (veja o LEIA-ME.md).
+   Se ficar vazio, o online só funciona dentro do claude.ai. */
+const FB={apiKey:'AIzaSyBsMBzh1fsjwx2xLLD0Cq1OxGL0BoLF0Q4',authDomain:'cidade-dorme-af3b3.firebaseapp.com',projectId:'cidade-dorme-af3b3',appId:'1:411328028745:web:a88f1a0df2492cbf14df98'};
+const FBVS=['9.23.0','10.12.5'];
+const ld=src=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=()=>{x.remove();ko(new Error(src))};document.head.appendChild(x)});
+async function loadFB(){
+  if(window.firebase&&firebase.firestore)return;
+  const u=(v,n)=>`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`;
+  let v,last;
+  for(const x of FBVS){try{await ld(u(x,'app'));v=x;break}catch(e){last=e}}
+  if(!v)throw new Error('Não consegui carregar o Firebase ('+last.message+'). Sem internet, ou bloqueado por antivírus/extensão?');
+  await ld(u(v,'auth'));await ld(u(v,'firestore'));
+}
+const Net={
+  db:null,ref:null,un:[],
+  async init(){
+    const c=window.claude;
+    if(c&&c.use){const d=await c.use('db'),u=await c.use('user');if(d&&u){Net.db=d;return await u.id()}}
+    if(!FB.apiKey)return null;
+    await loadFB();
+    if(!firebase.apps.length)firebase.initializeApp(FB);
+    const a=firebase.auth();
+    const cu=await new Promise(r=>{const o=a.onAuthStateChanged(x=>{o();r(x)})})||(await a.signInAnonymously()).user;
+    Net.db=firebase.firestore();return cu.uid;
+  },
+  async clear(){for(const c of ['acts','votes']){const s=await Net.ref.collection(c).get();await Promise.all(s.docs.map(d=>Net.ref.collection(c).doc(d.id).delete()))}},
+  stop(){Net.un.forEach(f=>f());Net.un=[]},
+  async create(code,data){Net.ref=Net.db.doc('games/'+code);await Net.ref.set(data)},
+  async exists(code){Net.ref=Net.db.doc('games/'+code);const s=await Net.ref.get();return s.exists?s.data():null},
+  getPlayer:id=>Net.ref.collection('players').doc(id).get(),
+  setRank:(id,d)=>Net.db.collection('rank').doc(id).set(d),
+  async rank(f){const s=await Net.db.collection('rank').orderBy(f,'desc').limit(200).get();return s.docs.map(d=>({id:d.id,...d.data()}))},
+  async lobbies(){const s=await Net.db.collection('games').where('phase','==','lobby').get();return s.docs.map(d=>({id:d.id,...d.data()})).filter(g=>Date.now()-(g.t||0)<18e5)},
+  setPlayer:(id,d)=>Net.ref.collection('players').doc(id).set(d),
+  async updatePlayer(id,d){
+    if(!Net.ref) throw new Error('Nenhuma sala conectada.');
+    await Net.ref.collection('players').doc(id).update(d);
+  },
+  async updateGame(d){
+    if(!Net.ref) throw new Error('Nenhuma sala conectada.');
+    await Net.ref.update(d);
+  },
+  setAct:(id,d)=>Net.ref.collection('acts').doc(id).set(d),
+  setVote:(id,d)=>Net.ref.collection('votes').doc(id).set(d),
+  listen(cb){
+    const m=f=>s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o)};
+    Net.stop();
+    const e=x=>{err='Erro de conexão: '+(x.code||x.message);if(S==='oroom')ron()};
+    Net.un=[Net.ref.onSnapshot(s=>cb.game(s.data()),e),
+      Net.ref.collection('players').onSnapshot(m(cb.players),e),
+      Net.ref.collection('acts').onSnapshot(m(cb.acts),e),
+      Net.ref.collection('votes').onSnapshot(m(cb.votes),e)];
+  }
+};
+
+/* ---------- Online ---------- */
+let uid,code,G=null,PL={},AC={},VT={};
+const GJ=()=>Object.entries(PL).map(([id,p])=>({id,...p}));
+function tally(){
+  const t={};
+  Object.entries(VT).forEach(([id,v])=>{
+    const p=PL[id],target=PL[v.target];
+    if(!p||!p.alive||v.r!==G.round||!target||!target.alive)return;
+    const w=v.dbl&&p.role==='Juiz'&&!p.juizUsed?2:1;
+    const x=t[v.target]=t[v.target]||{n:0,by:[]};
+    x.n+=w;x.by.push(p.name+(w>1?' (x2)':''));
+  });
+  return t;
+}
+async function conectar(criar,cod){
+  const name=((($('#nm')||{}).value)||Prof.d.name||'').trim();if(!name){err='Digite seu nome (aba Perfil ou aqui).';S='oentry';return render()}
+  try{uid=await Net.init()}catch(e){err='Erro ao conectar: '+(e.message||e.code);return render()}
+  if(!uid){err=FB.apiKey?'Não foi possível conectar ao servidor.':'Online não configurado: preencha o FB no topo da camada de rede (veja o LEIA-ME).';return render()}
+  try{
+    code=criar?Math.random().toString(36).slice(2,6).toUpperCase():(cod||($('#cd')||{}).value||'').trim().toUpperCase();
+    if(!criar&&!code){err='Digite o código da sala.';return render()}
+    if(criar){
+      await Net.create(code,{host:uid,phase:'lobby',round:0,log:[],voice:((($('#vc')||{}).value)||'').trim(),res:{},winner:'',saves:{},lvl:lvl(Prof.d.xp).l,hn:name,t:Date.now()});
+      await Net.setPlayer(uid,{name,alive:true,role:'',juizUsed:false,isHost:true,skin:Prof.d.skin});
+    } else {
+      const gd=await Net.exists(code);
+      if(!gd){err='Sala não encontrada.';return render()}
+      const existing=await Net.getPlayer(uid);
+      if(existing.exists){await Net.updatePlayer(uid,{name,skin:Prof.d.skin})}
+      else{
+        if(gd.phase!=='lobby'){err='Esta partida já começou.';return render()}
+        await Net.setPlayer(uid,{name,alive:true,role:'',juizUsed:false,isHost:false,skin:Prof.d.skin});
+      }
+    }
+  }catch(e){err='Erro ao conectar: '+(e.message||e.code);return render()}
+  FIN=null;G=null;PL={};AC={};VT={};Prof.d.name=name;Prof.save();
+  Net.listen({game:g=>{G=g;ron()},players:o=>{PL=o;ron()},acts:o=>{AC=o;ron()},votes:o=>{VT=o;ron()}});
+  S='oroom';err='';render();
+}
+function ron(){
+  if(S!=='oroom'||!G)return;
+  if(G.phase==='lobby')FIN=null;
+  checkEnd();
+  const host=G.host===uid,me=PL[uid],ps=GJ(),al=ps.filter(p=>p.alive),ph=G.phase;
+  const lab={lobby:'Aguardando',noite:'Noite '+G.round,dia:'Votação '+G.round,fim:'Fim'}[ph];
+  let h=(err?`<p class="err">${esc(err)}</p>`:'')+`<div class="bar"><span class="badge ${ph==='noite'?'noite':'dia'}">Sala ${code} · ${lab}</span>${/^https?:\/\//.test(G.voice||'')?`<a class="btn sm" href="${esc(G.voice)}" target="_blank" rel="noopener">Chamada de voz</a>`:''}</div>`;
+  if(G.winner)h+=`<div class="win">${esc(G.winner)}${FIN&&FIN.length?'<br><small style="color:#3a2a00">'+FIN.map(esc).join('<br>')+'</small>':''}</div>`;
+  if(host)h+=`<p class="sub">Você organiza as fases e também participa. Seu papel é secreto.</p>`;
+  if(me)h+=`<div class="card"><b>Seu papel: ${esc(me.role||'aguardando sorteio')}</b>${me.role&&INFO[me.role]?`<div class="rl">${INFO[me.role]}${me.alive?'':' Você morreu: continue assistindo.'}</div>`:''}${G.res&&G.res[uid]?`<div style="margin-top:6px;color:var(--gold)">Investigação: ${esc(G.res[uid])}</div>`:''}</div>`;
+  const mine=a=>a&&a.r===G.round?a:null;
+  if(ph==='noite'&&me&&me.alive){
+    const ab={Assassino:['kill','Quem será morto?'],Médico:['save','Quem será salvo?'],Detetive:['inv','Quem investigar?']}[me.role];
+    if(ab){const a=mine(AC[uid]);h+=`<h2>${ab[1]}</h2>`+al.filter(p=>ab[0]!=='kill'||p.id!==uid).map(p=>`<button class="big ${a&&a.target===p.id?'sel':''}" data-k="act" data-a="${ab[0]}" data-t="${p.id}">${esc(p.name)}</button>`).join('')}
+    else h+='<p class="sub">A cidade dorme. Aguarde o amanhecer.</p>';
+  }
+  if(ph==='dia'){
+    const v=mine(VT[uid]);
+    if(me&&me.alive){h+=`<h2>Votação</h2>`+al.filter(p=>p.id!==uid).map(p=>`<button class="big ${v&&v.target===p.id?'sel':''}" data-k="vote" data-t="${p.id}">${esc(p.name)}</button>`).join('');
+      if(me.role==='Juiz'&&!me.juizUsed)h+=`<button class="big ${v&&v.dbl?'sel':''}" data-k="dbl">${v&&v.dbl?'Voto duplo ativado':'Usar voto duplo (só uma vez)'}</button>`}
+    const t=tally();h+=`<h2>Votos até agora</h2>`+(Object.keys(t).length?Object.entries(t).map(([id,x])=>`<div class="pl"><span class="nm">${esc(PL[id].name)}</span><span class="rl">${x.n} · ${esc(x.by.join(', '))}</span></div>`).join(''):'<p class="empty">Ninguém votou ainda.</p>');
+  }
+  if(host&&ph==='lobby')h+=`<p class="sub">O sorteio inclui você e todos os participantes conectados.</p><button class="big pri" data-k="go">Sortear papéis e começar</button>`;
+  if(host&&ph==='noite')h+=`<button class="big pri" data-k="resn">Resolver noite</button>`;
+  if(host&&ph==='dia')h+=`<button class="big pri" data-k="endv">Encerrar votação</button>`;
+  if(host&&ph==='fim')h+=`<button class="big pri" data-k="again">Jogar de novo</button>`;
+  h+=`<h2>Jogadores (${ps.length})</h2>`+ps.map(p=>`<div class="pl ${p.alive?'':'dead'}"><span class="nm">${av(p.skin)} ${esc(p.name)}</span><span class="rl">${ph==='fim'?esc(p.role||'') : ''} ${p.alive?'':'morto'}</span></div>`).join('')||'';
+  if(ph!=='lobby')h+=`<h2>Histórico</h2>`+tbl((G.log||[]).filter(e=>host||!e.s).map(e=>({...e,k:e.s?'s':e.k})));
+  h+='<button class="sm dng" data-k="home" style="margin-top:20px">Sair da sala</button>';
+  app.innerHTML=h;
+}
+const pub=(r,f,txt,k)=>({r,f,txt,k});
+async function again(){
+  await Net.clear();
+  await Promise.all(GJ().map(p=>Net.updatePlayer(p.id,{role:'',alive:true,juizUsed:false})));
+  await Net.updateGame({phase:'lobby',round:0,log:[],res:{},winner:'',saves:{},t:Date.now()});
+}
+async function go(){
+  const ps=GJ(),n=ps.length;if(n<4)return alert('São necessários pelo menos 4 jogadores, incluindo quem criou a sala.');
+  const l=drawRoles(n);
+  await Promise.all(ps.map((p,i)=>Net.updatePlayer(p.id,{role:l[i],alive:true,juizUsed:false})));
+  await Net.updateGame({phase:'noite',round:1,log:[pub(1,'Noite','Jogo começou. A cidade dorme.')],res:{},winner:'',saves:{}});
+}
+async function resn(){
+  const r=G.round,ps=GJ(),al=ps.filter(p=>p.alive),log=[...G.log],res={},saves={...(G.saves||{})};
+  const ok=(id,kind)=>{const a=AC[id],target=a&&PL[a.target];return a&&a.r===r&&a.kind===kind&&target&&target.alive?a.target:null};
+  const ks=al.filter(p=>p.role==='Assassino').map(p=>ok(p.id,'kill')).filter(Boolean);
+  const sv=al.filter(p=>p.role==='Médico').map(p=>ok(p.id,'save')).filter(Boolean);
+  const cnt={};ks.forEach(t=>cnt[t]=(cnt[t]||0)+1);
+  const vic=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  al.filter(p=>p.role==='Detetive').forEach(p=>{const t=ok(p.id,'inv');if(t){res[p.id]=`${PL[t].name} ${PL[t].role==='Assassino'?'é assassino':'não é assassino'}.`;log.push({r,f:'Noite',txt:`O detetive investigou ${PL[t].name}: ${res[p.id]}`,s:1})}});
+  let dead=null;
+  if(!vic)log.push(pub(r,'Noite','Ninguém morreu esta noite.'));
+  else if(sv.includes(vic)){al.filter(p=>p.role==='Médico'&&ok(p.id,'save')===vic).forEach(p=>{saves[p.id]=(saves[p.id]||0)+1});log.push({r,f:'Noite',txt:`${PL[vic].name} foi atacado, mas o médico o salvou.`,s:1});log.push(pub(r,'Noite','Ninguém morreu esta noite.'))}
+  else{dead=vic;log.push(pub(r,'Noite',`${PL[vic].name} (${PL[vic].role}) foi morto durante a noite.`,'k'));await Net.updatePlayer(vic,{alive:false})}
+  const w=win(ps.map(p=>({...p,alive:p.alive&&p.id!==dead})));
+  if(w)log.push(pub(r,'Fim',w));
+  await Net.updateGame({phase:w?'fim':'dia',log,res,winner:w||'',saves});
+}
+async function endv(){
+  const r=G.round,t=tally(),log=[...G.log];let top=0,tg=[];
+  Object.entries(t).forEach(([id,x])=>{if(x.n>top){top=x.n;tg=[id]}else if(x.n===top)tg.push(id)});
+  for(const [id,v] of Object.entries(VT)){const p=PL[id];if(p&&p.alive&&v.r===r&&v.dbl&&p.role==='Juiz'&&!p.juizUsed){log.push(pub(r,'Votação',`${p.name} usou o voto duplo de juiz.`));await Net.updatePlayer(id,{juizUsed:true})}}
+  let w=null,dead=null;
+  if(tg.length===1){dead=tg[0];const p=PL[dead];log.push(pub(r,'Votação',`${p.name} (${p.role}) foi eliminado na votação.`,'k'));await Net.updatePlayer(dead,{alive:false});if(p.role==='Coringa')w='O Coringa venceu! Ele foi eliminado por votação.'}
+  else log.push(pub(r,'Votação','Empate ou sem votos: ninguém foi eliminado.'));
+  w=w||win(GJ().map(p=>({...p,alive:p.alive&&p.id!==dead})));
+  if(w)log.push(pub(r,'Fim',w));else log.push(pub(r+1,'Noite','A cidade dorme.'));
+  await Net.updateGame({phase:w?'fim':'noite',round:w?r:r+1,log,res:{},winner:w||''});
+}
+
+/* ---------- Eventos ---------- */
+document.body.onclick=async e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;
+  const k=b.dataset.k,t=b.dataset.t;err='';
+  try{
+  if(k==='home'){if((S==='oroom'||S==='pgame')&&!confirm('Sair deste jogo?'))return;if(S==='oroom')Net.stop();S='home'}
+  else if(k==='pres'){P={ps:[],log:[],r:1,f:'Noite',fim:null,hide:false,tab:'jog'};S='pset'}
+  else if(k==='onl')S='oentry';
+  else if(k==='add'){const n=$('#nome').value.trim();if(n&&!P.ps.some(p=>p.nome.toLowerCase()===n.toLowerCase()))P.ps.push({nome:n,role:'',alive:true,used:false});else if(n)err='Já existe um jogador com esse nome.'}
+  else if(k==='rm')P.ps.splice(+t,1);
+  else if(k==='start'){if(P.ps.length<4)err='Precisa de pelo menos 4 jogadores.';else{const roles=drawRoles(P.ps.length);P.ps.forEach((p,i)=>p.role=roles[i]);S='pgame';note('Os papéis foram sorteados. Jogo começou. A cidade dorme.')}}
+  else if(k==='tab'){if(S==='pgame')P.tab=t}
+  else if(k==='hide')P.hide=!P.hide;
+  else if(k==='next'){if(P.f==='Noite'){P.f='Dia';note('A cidade acorda.')}else{P.f='Noite';P.r++;note('A cidade dorme.')}}
+  else if(['mat','sal','inv','vot','dbl'].includes(k)&&S==='pgame')return pact(k,+t);
+  else if(k==='create'){await conectar(true);return}
+  else if(k==='join'){await conectar(false);return}
+  else if(k==='jc'){await conectar(false,t);return}
+  else if(k==='go')await go();
+  else if(k==='again')await again();
+  else if(k==='resn')await resn();
+  else if(k==='endv')await endv();
+  else if(k==='act')await Net.setAct(uid,{r:G.round,kind:b.dataset.a,target:t});
+  else if(k==='vote'){const v=VT[uid];await Net.setVote(uid,{r:G.round,target:t,dbl:!!(v&&v.r===G.round&&v.dbl)})}
+  else if(k==='dbl'){const v=VT[uid];if(!v||v.r!==G.round)return alert('Escolha primeiro em quem votar.');await Net.setVote(uid,{...v,dbl:!v.dbl})}
+  else if(k==='perf')S='perfil';
+  else if(k==='loja')S='loja';
+  else if(k==='psave'){const d=Prof.d;d.name=$('#pn').value.trim().slice(0,20);d.country=$('#pc').value;Prof.save()}
+  else if(k==='buy'){const x=SKINS.find(y=>y.id===t),d=Prof.d;if(x&&x.p&&!d.own.includes(x.id)){if(d.coins<x.p)err='Moedas insuficientes.';else{d.coins-=x.p;d.own.push(x.id);d.skin=x.id;Prof.save()}}}
+  else if(k==='eq'){if(Prof.d.own.includes(t)){Prof.d.skin=t;Prof.save()}}
+  else if(k==='rank'){S='rank';RK.rows=null;render();await loadRank()}
+  else if(k==='rk'){RK.f=t;RK.rows=null;render();await loadRank()}
+  else if(k==='rs')RK.sc=t;
+  else if(k==='rap'){S='rapida';LB=null;render();await loadLB()}
+  }catch(x){err='Erro: '+(x.message||x.code)}
+  render();
+};
+Prof.load();render();
+</script>
+</body>
+</html>
