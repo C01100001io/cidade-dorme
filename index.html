@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cidade Dorme</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070b1f">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cidade Dorme">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{--bg:#070b1f;--card:#111a3d;--line:#2b3b86;--txt:#f3f6ff;--mut:#9fb0e8;--blue:#2f7bff;--blue2:#18c0ff;--red:#ff3b4f;--red2:#ff7a45;--gold:#ffc83d;--ok:#2ee6a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -464,6 +470,15 @@ document.body.onclick=async e=>{
   render();
 };
 Prof.load();render();
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dp=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;
+  const b=document.createElement('button');b.className='sm pri';b.id='inst';b.textContent='📲 Instalar app';
+  b.style.cssText='position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50';
+  b.onclick=async()=>{b.remove();dp.prompt();await dp.userChoice;dp=null};document.body.appendChild(b)});
+addEventListener('appinstalled',()=>{const b=document.getElementById('inst');if(b)b.remove()});
 </script>
 </body>
 </html>
