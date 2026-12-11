@@ -310,7 +310,8 @@ const Net={
   }
 };
 const tmo=(p,ms=15000)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error('Tempo esgotado: conexão lenta ou bloqueada. Tente de novo.')),ms))]);
-['create','setPlayer','exists','getPlayer','updatePlayer','updateGame'].forEach(n=>{const f=Net[n];if(f)Net[n]=(...a)=>tmo(f.apply(Net,a))});
+const clean=o=>JSON.parse(JSON.stringify(o)); /* Firestore recusa campos undefined */
+['create','setPlayer','exists','getPlayer','updatePlayer','updateGame','setAct','setVote','setRank'].forEach(n=>{const f=Net[n];if(f)Net[n]=(...a)=>tmo(f.apply(Net,a.map(x=>x&&typeof x==='object'?clean(x):x)))});
 window.addEventListener('unhandledrejection',e=>{err='Erro: '+((e.reason&&e.reason.message)||e.reason);render()});
 
 /* ---------- Online ---------- */
