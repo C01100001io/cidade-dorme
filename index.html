@@ -278,7 +278,7 @@ const Net={
     if(!firebase.apps.length)firebase.initializeApp(FB);
     const a=firebase.auth();
     const cu=await new Promise(r=>{const o=a.onAuthStateChanged(x=>{o();r(x)})})||(await a.signInAnonymously()).user;
-    Net.db=firebase.firestore();return cu.uid;
+    if(!Net.db){Net.db=firebase.firestore();try{Net.db.settings({experimentalForceLongPolling:true,merge:true})}catch(e){}}return cu.uid;
   },
   async clear(){for(const c of ['acts','votes']){const s=await Net.ref.collection(c).get();await Promise.all(s.docs.map(d=>Net.ref.collection(c).doc(d.id).delete()))}},
   stop(){Net.un.forEach(f=>f());Net.un=[]},
@@ -309,6 +309,9 @@ const Net={
       Net.ref.collection('votes').onSnapshot(m(cb.votes),e)];
   }
 };
+const tmo=(p,ms=15000)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error('Tempo esgotado: conexão lenta ou bloqueada. Tente de novo.')),ms))]);
+['create','setPlayer','exists','getPlayer','updatePlayer','updateGame'].forEach(n=>{const f=Net[n];if(f)Net[n]=(...a)=>tmo(f.apply(Net,a))});
+window.addEventListener('unhandledrejection',e=>{err='Erro: '+((e.reason&&e.reason.message)||e.reason);render()});
 
 /* ---------- Online ---------- */
 let uid,code,G=null,PL={},AC={},VT={};
@@ -324,12 +327,14 @@ function tally(){
   });
   return t;
 }
+const CA='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; /* sem 0/O, 1/I/L: evita confusão ao digitar */
 async function conectar(criar,cod){
   const name=((($('#nm')||{}).value)||Prof.d.name||'').trim();if(!name){err='Digite seu nome (aba Perfil ou aqui).';S='oentry';return render()}
-  try{uid=await Net.init()}catch(e){err='Erro ao conectar: '+(e.message||e.code);return render()}
+  {const eb=document.querySelector('.err');if(eb)eb.textContent='Conectando…'}
+  try{uid=await tmo(Net.init(),20000)}catch(e){err='Erro ao conectar: '+(e.message||e.code);return render()}
   if(!uid){err=FB.apiKey?'Não foi possível conectar ao servidor.':'Online não configurado: preencha o FB no topo da camada de rede (veja o LEIA-ME).';return render()}
   try{
-    code=criar?Math.random().toString(36).slice(2,6).toUpperCase():(cod||($('#cd')||{}).value||'').trim().toUpperCase();
+    code=criar?Array.from({length:4},()=>CA[Math.random()*CA.length|0]).join(''):(cod||($('#cd')||{}).value||'').trim().toUpperCase();
     if(!criar&&!code){err='Digite o código da sala.';return render()}
     if(criar){
       await Net.create(code,{host:uid,phase:'lobby',round:0,log:[],voice:((($('#vc')||{}).value)||'').trim(),res:{},winner:'',saves:{},lvl:lvl(Prof.d.xp).l,hn:name,t:Date.now()});
